@@ -5,7 +5,7 @@ import vercel from "@astrojs/vercel";
 import sitemap from "@astrojs/sitemap";
 import minify from 'astro-minify-html-swc'
 
-const closedRedirect = { status: 301, destination: '/' };
+const closedRedirect = { status: 302, destination: '/' };
 const locales = ["es", "en", "de"];
 
 const redirectedPaths = [
