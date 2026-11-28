@@ -1,44 +1,141 @@
 ---
-// Rendered on demand + cached via ISR (see astro.config.mjs) so CMS edits
-// appear without a redeploy.
-export const prerender = false;
-
-import Layout from "@/layouts/Layout.astro";
-import Hero from "@/components/sections/Hero/Hero.astro";
-import WhyChooseUs from "@/components/sections/WhyChooseUs/WhyChooseUs.astro";
-import OurDishes from "@/components/sections/OurDishes/OurDishes.astro";
-import HowItWorks from "@/components/sections/HowItWorks/HowItWorks.astro";
-import Testimonials from "@/components/sections/Testimonials/Testimonials.astro";
-import CallToAction from "@/components/sections/CallToAction/CallToAction.astro";
-import Footer from "@/components/sections/Footer/Footer.astro";
 import { Image } from "astro:assets";
-import ChickenBanner from '@/assets/images/chicken-banner.webp';
+import ClosedLayout from "@/layouts/ClosedLayout.astro";
 import LogoImg from "@/assets/images/logo.webp";
-import { getDishesByLang } from "@/lib/getDishesByLang";
+import ClosureIllustration from "@/assets/images/ilustracion-mudanza.png";
 
-const lang = Astro.currentLocale as "es" | "en" | "de";
-
-const popularDishes = await getDishesByLang({ featuredOnly: true });
-
+const currentYear = new Date().getFullYear();
+const buttonClasses =
+  "inline-flex items-center gap-2 min-h-12 px-[1.125rem] py-2.5 border-2 border-secondary rounded-full font-bold text-[0.9375rem] no-underline bg-secondary text-accent hover:shadow-[0.25rem_0.25rem_0_var(--color-primary)]";
 ---
-
-<Layout
-	title={"La cocina de Vero"}
-	ogTitle={"La cocina de Vero"}
-	ogDescription={"Página principal de La cocina de Vero, comida casera para llevar en Torrox, Málaga."}
-	ogUrl="https://lacocinadevero.es/"
-	ogImage={LogoImg.src}
-	twitterTitle={"La cocina de Vero"}
-	twitterDescription={"Página principal de La cocina de Vero, comida casera para llevar en Torrox, Málaga."}
-	twitterImage={LogoImg.src}
+<ClosedLayout
+  title="La cocina de Vero | Cerrado temporalmente"
+  description="La cocina de Vero, comida casera para llevar en Torrox Costa, está cerrada temporalmente. Síguenos en Instagram para enterarte de la reapertura."
 >
-	<Hero />
-	<WhyChooseUs />
-	<OurDishes dishes={popularDishes[lang] ?? popularDishes.es} />
-	<a href="tel:+34652640538" class="bg-[#282828] w-full block">
-		<Image src={ChickenBanner} alt="Chicken Banner" width={1120} height={300} class="object-cover object-center mt-5" loading={"lazy"} />
-	</a>
-	<HowItWorks />
-	<Testimonials />
-	<CallToAction />
-</Layout>
+  <div class="shell min-h-screen flex flex-col bg-accent text-secondary">
+    <main class="page flex-1 w-full max-w-6xl mx-auto grid justify-items-center content-center gap-5 px-5 pt-6 pb-4">
+      <Image class="logo w-34" src={LogoImg} alt="La cocina de Vero" loading="eager" />
+      <figure class="art w-full max-w-60 aspect-3/4 overflow-hidden bg-neutral border-4 border-secondary shadow-[0.5rem_0.5rem_0_var(--color-primary)]">
+        <Image
+          class="w-full h-full object-cover"
+          src={ClosureIllustration}
+          alt="Ilustración de Vero, con su gorro y su delantal de cocinera, cargando sonriente cajas de cartón con utensilios de cocina"
+          loading="eager"
+          widths={[320, 480, 640, 832]}
+          sizes="(min-width: 56rem) 26rem, 15rem"
+          format="webp"
+        />
+      </figure>
+      <div class="content w-full max-w-xl text-center">
+        <p class="font-accent font-semibold text-2xl leading-tight">¡Gracias de corazón!</p>
+        <h1 class="headline mt-1 font-extrabold">
+          Estamos cerrados <span class="block text-primary">temporalmente</span>
+        </h1>
+        <p class="mt-4 text-lg">
+          Tu cariño y cada pedido significan mucho para nosotros. Síguenos en Instagram y te avisaremos en cuanto volvamos a abrir.
+        </p>
+        <div class="mt-6 pt-5 border-t-2 border-dashed border-neutral grid gap-5 text-left min-[30rem]:grid-cols-2">
+          <section lang="en">
+            <h2 class="translation-title text-[1.0625rem] font-extrabold leading-tight">We are temporarily closed</h2>
+            <p class="mt-1 text-[0.9375rem] leading-normal">Thank you so much for your support and for every order. Follow us on Instagram and we will let you know as soon as we reopen.</p>
+          </section>
+          <section lang="de">
+            <h2 class="translation-title text-[1.0625rem] font-extrabold leading-tight">Wir haben vorübergehend geschlossen</h2>
+            <p class="mt-1 text-[0.9375rem] leading-normal">Von Herzen danke für eure Treue und für jede Bestellung. Folgt uns auf Instagram, dann erfahrt ihr sofort, wann wir wieder öffnen.</p>
+          </section>
+        </div>
+        <div class="contact mt-6 flex flex-wrap justify-center gap-3">
+          <a class={buttonClasses} href="https://www.instagram.com/lacocinadevero_lagunabeach" rel="noopener">
+            <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.75" fill="currentColor"></circle></svg>
+            <span><span class="sr-only">Instagram: </span>@lacocinadevero_lagunabeach</span>
+          </a>
+        </div>
+        <address class="mt-4 not-italic text-[0.9375rem]">
+          <a class="inline-flex items-start gap-1.5 py-1 text-left underline decoration-2 underline-offset-[0.2em] decoration-primary" href="https://maps.app.goo.gl/hFwAX95oncCDGKkJ7" rel="noopener">
+            <svg class="size-[1.125rem] mt-[0.175rem] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+            <span>Pórtico n1, Urb. Laguna Beach, Torrox Costa, Málaga</span>
+          </a>
+        </address>
+      </div>
+    </main>
+    <footer class="px-5 pt-3 pb-5 text-center text-[0.8125rem]">
+      <p>© {currentYear} La cocina de Vero</p>
+    </footer>
+  </div>
+</ClosedLayout>
+
+<style>
+  .shell {
+    --closure-circle-radius: 22rem;
+    background-image: radial-gradient(
+      circle at 0% 100%,
+      var(--color-neutral) 0,
+      var(--color-neutral) var(--closure-circle-radius),
+      transparent calc(var(--closure-circle-radius) + 0.05rem)
+    );
+    background-repeat: no-repeat;
+  }
+
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "logo" "art" "content";
+  }
+
+  .logo { grid-area: logo; }
+
+  .art {
+    grid-area: art;
+    border-radius: 999px 999px 1.5rem 1.5rem;
+  }
+
+  .content { grid-area: content; }
+
+  .headline {
+    font-size: clamp(2.25rem, 9vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .translation-title { letter-spacing: -0.015em; }
+
+  :global(a:focus-visible) {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 56rem) {
+    .shell { --closure-circle-radius: 34rem; }
+
+    .page {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      grid-template-areas: "art logo" "art content";
+      align-items: center;
+      column-gap: 4rem;
+      row-gap: 0.75rem;
+      padding: 1.5rem 2.5rem 0.5rem;
+    }
+
+    .logo {
+      justify-self: start;
+      align-self: end;
+      width: 8rem;
+      margin-left: -0.5rem;
+    }
+
+    .art {
+      justify-self: end;
+      max-width: min(26rem, 62vh);
+    }
+
+    .content {
+      justify-self: start;
+      align-self: start;
+      text-align: left;
+    }
+
+    .headline { font-size: clamp(2.75rem, 4.4vw, 3.75rem); }
+
+    .contact { justify-content: flex-start; }
+  }
+</style>

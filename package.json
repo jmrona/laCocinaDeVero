@@ -9,29 +9,17 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/react": "^6.0.2",
     "@astrojs/sitemap": "^3.7.3",
     "@astrojs/vercel": "^11.0.5",
     "@fontsource-variable/inter": "^5.2.5",
-    "@lucide/astro": "^0.488.0",
-    "@supabase/supabase-js": "^2.49.4",
     "@tailwindcss/vite": "^4.0.12",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "@types/swiper": "^5.4.3",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
     "astro": "^7.2.0",
     "astro-minify-html-swc": "^0.1.5",
-    "lucide-react": "^0.501.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
     "sharp": "^0.35.3",
-    "swiper": "11.2.6",
     "tailwind": "^4.0.0",
-    "tailwind-merge": "^3.2.0",
-    "tailwindcss": "^4.0.12",
-    "vite-plugin-svgr": "^4.3.0"
+    "tailwindcss": "^4.0.12"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
